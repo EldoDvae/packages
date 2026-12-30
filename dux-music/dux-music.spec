@@ -9,13 +9,10 @@ License:            MIT AND Apache-2.0 AND BSD-3-Clause AND LGPL-2.1-only AND OF
 URL:                https://github.com/Conava/dux-music
 # Release tarball ships the dux-qml-common submodule and vendored Go modules
 Source0:            %{url}/releases/download/v%{version}/%{name}-%{version}.tar.gz
+
 # go toolchain tarballs for f44
-%ifarch x86_64
 Source1: https://go.dev/dl/go1.27.5.linux-amd64.tar.gz
-%endif
-%ifarch aarch64
-Source1: https://go.dev/dl/go1.27.5.linux-arm64.tar.gz
-%endif
+Source2: https://go.dev/dl/go1.27.5.linux-arm64.tar.gz
 
 BuildRequires:      golang
 BuildRequires:      make
@@ -51,7 +48,12 @@ standalone on Hyprland, Niri, KDE Plasma, or GNOME.
 %autosetup -n %{name}-%{version} -p1
 
 %build
+%ifarch x86_64
 tar -C %{_builddir} -xzf %{SOURCE1}
+%endif
+%ifarch aarch64
+tar -C %{_builddir} -xzf %{SOURCE2}
+%endif
 export PATH="%{_builddir}/go/bin:$PATH"
 export GOTOOLCHAIN=local
 export GOPATH="%{_builddir}/gopath"
