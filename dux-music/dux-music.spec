@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:               dux-music
-Version:            0.1.0
+Version:            0.1.1
 Release:            1%{?dist}
 Summary:            Music player for local libraries, YouTube Music, and Subsonic/Jellyfin servers
 
