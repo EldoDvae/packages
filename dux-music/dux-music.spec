@@ -79,23 +79,13 @@ export GOFLAGS="-buildmode=pie -trimpath -mod=vendor -modcacherw -buildvcs=false
     install -Dm644 /dev/stdin %{buildroot}%{_datadir}/fish/vendor_completions.d/dmusic.fish
 
 %files
-%license %{_licensedir}/%{name}/LICENSE
-%license %{_licensedir}/%{name}/THIRD_PARTY_LICENSES
+%license LICENSE
+%license THIRD_PARTY_LICENSES
 %doc README.md
 %{_bindir}/dmusic
 %{_datadir}/applications/io.github.conava.DuxMusic.desktop
 %{_datadir}/metainfo/io.github.conava.DuxMusic.metainfo.xml
-%dir %{_datadir}/icons/hicolor
-%dir %{_datadir}/icons/hicolor/scalable
-%dir %{_datadir}/icons/hicolor/scalable/apps
 %{_datadir}/icons/hicolor/scalable/apps/dev.duxlabs.music.svg
-%dir %{_datadir}/bash-completion
-%dir %{_datadir}/bash-completion/completions
 %{_datadir}/bash-completion/completions/dmusic
-%dir %{_datadir}/zsh
-%dir %{_datadir}/zsh/site-functions
 %{_datadir}/zsh/site-functions/_dmusic
-%dir %{_datadir}/fish
-%dir %{_datadir}/fish/vendor_completions.d
 %{_datadir}/fish/vendor_completions.d/dmusic.fish
-
