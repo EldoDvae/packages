@@ -1,12 +1,11 @@
 %global debug_package %{nil}
-
 Name:               dux-music
 Version:            0.2.0
 Release:            1%{?dist}
 Summary:            Music player for local libraries, YouTube Music, and Subsonic/Jellyfin servers
 
 License:            MIT AND Apache-2.0 AND BSD-3-Clause AND LGPL-2.1-only AND OFL-1.1 AND Unlicense
-URL:                https://github.com/Conava/dux-music
+URL:                https://github.com/duxlabs-dev/dux-music
 # Release tarball ships the dux-qml-common submodule and vendored Go modules
 Source0:            %{url}/releases/download/v%{version}/%{name}-%{version}.tar.gz
 
@@ -83,8 +82,8 @@ export GOFLAGS="-buildmode=pie -trimpath -mod=vendor -modcacherw -buildvcs=false
 %license THIRD_PARTY_LICENSES
 %doc README.md
 %{_bindir}/dmusic
-%{_datadir}/applications/io.github.conava.DuxMusic.desktop
-%{_datadir}/metainfo/io.github.conava.DuxMusic.metainfo.xml
+%{_datadir}/applications/dev.duxlabs.music.desktop
+%{_datadir}/metainfo/dev.duxlabs.music.metainfo.xml
 %{_datadir}/icons/hicolor/scalable/apps/dev.duxlabs.music.svg
 %{_datadir}/bash-completion/completions/dmusic
 %{_datadir}/zsh/site-functions/_dmusic
