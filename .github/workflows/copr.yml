@@ -1,0 +1,15 @@
+name: Trigger Copr Starship Rebuild
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'starship/starship.spec'
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Copr Custom webhook
+        run: curl -fsSL -X POST "${{ secrets.COPR_WEBHOOK_STARSHIP }}"
