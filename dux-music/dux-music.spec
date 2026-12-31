@@ -21,21 +21,20 @@ Requires:           hicolor-icon-theme
 Requires:           glibc
 
 Recommends:         mpv
-Recommends:         ffmpeg
-Recommends:         yt-dlp
-Recommends:         deno
+Recommends:         (ffmpeg or ffmpeg-free)
 Recommends:         pipewire
 Recommends:         pipewire-libs
 Recommends:         pipewire-pulseaudio
 Recommends:         (gnome-keyring or oo7-daemon or kwallet)
 Recommends:         wireplumber
-Recommends:         cast-helper
 Recommends:         qt6-qtimageformats
-Recommends:         google-noto-sans-cjk-fonts
-Recommends:         xdg-utils
+
+Suggests:           google-noto-sans-cjk-fonts
+Suggests:           xdg-utils
+Suggests:           yt-dlp
 
 Provides:           dmusic = %{version}-%{release}
-Conflicts:          dux-player
+Conflicts:          dux-music-git
 
 %description
 Dux Music is a music player for local libraries, YouTube Music, and Navidrome,
